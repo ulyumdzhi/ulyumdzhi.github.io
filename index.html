@@ -677,8 +677,17 @@
         }
 
         .cases {
-            padding: 94px 42px;
+            padding: 74px 42px;
             border-bottom: 1px solid var(--line);
+        }
+
+        .cases .section-heading {
+            align-items: center;
+            margin-bottom: 36px;
+        }
+
+        .cases .section-heading h2 {
+            margin-bottom: 0;
         }
 
         .cases-grid {
@@ -692,35 +701,21 @@
         }
 
         .case-card {
-            position: relative;
             display: flex;
-            min-height: 370px;
-            overflow: hidden;
-            padding: 32px;
+            padding: clamp(24px, 2.6vw, 36px);
             flex-direction: column;
             background: var(--white);
             grid-column: span 3;
         }
 
         .case-third {
-            min-height: 340px;
             grid-column: span 2;
         }
 
-        .case-tendem {
-            min-height: 430px;
-            color: var(--white);
-            background:
-                radial-gradient(circle at 84% 18%, rgba(140, 231, 202, 0.2), transparent 29%),
-                var(--ink);
-            grid-column: 1 / -1;
-        }
-
-        .case-toloka { background: var(--white); }
-        .case-kidskey { background: var(--coral-soft); }
         .case-shopify { background: #e4f8dc; }
         .case-servicenow { background: #e8f1ff; }
         .case-agent-eval { color: var(--white); background: var(--ink); }
+        .case-kidskey { background: var(--coral-soft); }
         .case-emergency { color: var(--white); background: var(--cobalt); }
         .case-raifhack { background: var(--lavender-soft); }
         .case-elbrus { background: var(--mint-soft); }
@@ -729,194 +724,148 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
-            margin-bottom: 72px;
-            color: var(--faint);
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-bottom: 32px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .case-meta span:last-child,
+        .case-client-list span {
             font-family: var(--mono);
-            font-size: 9px;
-            letter-spacing: 0.05em;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-        }
-
-        .case-kidskey .case-meta {
-            color: #55585f;
-        }
-
-        .case-agent-eval .case-meta,
-        .case-tendem .case-meta,
-        .case-emergency .case-meta {
-            color: var(--white);
-        }
-
-        .case-tendem .case-meta {
-            margin-bottom: 42px;
-        }
-
-        .tendem-layout {
-            display: grid;
-            align-items: stretch;
-            flex: 1;
-            grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-            gap: 54px;
-        }
-
-        .tendem-copy {
-            display: flex;
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        .tendem-scope {
-            display: grid;
-            align-content: end;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .tendem-scope li {
-            display: grid;
-            padding: 17px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
-            grid-template-columns: 28px minmax(0, 1fr);
-            gap: 5px 12px;
-        }
-
-        .tendem-scope li:last-child {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-        }
-
-        .tendem-scope span {
-            color: var(--mint);
-            font-family: var(--mono);
-            font-size: 9px;
-        }
-
-        .tendem-scope strong {
-            font-size: 15px;
-        }
-
-        .tendem-scope small {
-            color: #b9bbc0;
-            font-size: 11px;
-            grid-column: 2;
         }
 
         .case-card h3 {
-            max-width: 590px;
-            margin-bottom: 18px;
-            font-size: clamp(2rem, 3.7vw, 3.45rem);
+            margin-bottom: 16px;
+            font-size: clamp(2rem, 3.6vw, 3.25rem);
             font-weight: 600;
-            letter-spacing: -0.058em;
-            line-height: 1.01;
+            letter-spacing: -0.055em;
+            line-height: 1.04;
+            text-wrap: balance;
         }
 
         .case-third h3 {
-            font-size: clamp(1.75rem, 2.8vw, 2.45rem);
-        }
-
-        .case-third .case-meta {
-            margin-bottom: 52px;
+            font-size: clamp(1.75rem, 2.6vw, 2.25rem);
         }
 
         .case-card p {
-            max-width: 600px;
-            margin-bottom: 24px;
-            color: var(--muted);
-            font-size: 14px;
+            margin-bottom: 0;
+            color: #41444a;
+            font-size: 15px;
             text-wrap: pretty;
         }
 
-        .case-card .case-client-list {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px 22px;
-            margin-top: auto;
-            padding-top: 22px;
-            border-top: 1px solid var(--line);
-        }
-
-        .case-client-list span {
-            display: inline-flex;
-            align-items: center;
-            font-size: clamp(0.95rem, 1.55vw, 1.2rem);
-            font-weight: 600;
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-            white-space: nowrap;
-        }
-
-        .case-client-list span:not(.case-client-more)::before {
-            width: 6px;
-            height: 6px;
-            margin-right: 8px;
-            content: '';
-            background: var(--mint);
-            border: 1px solid var(--ink);
-            border-radius: 50%;
-            flex: 0 0 auto;
-        }
-
-        .case-client-list .case-client-more {
-            color: var(--muted);
-            font-family: var(--mono);
-            font-size: 9px;
-            font-weight: 500;
-            letter-spacing: 0;
-            text-transform: uppercase;
-        }
-
         .case-agent-eval p,
-        .case-tendem p,
         .case-emergency p {
             color: var(--white);
         }
 
-        .case-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: auto;
-        }
-
-        .case-stats span {
-            padding: 7px 9px;
-            background: rgba(255, 255, 255, 0.68);
-            border: 1px solid rgba(17, 18, 20, 0.3);
-            border-radius: 999px;
-            font-family: var(--mono);
-            font-size: 8px;
-            text-transform: uppercase;
-        }
-
-        .case-agent-eval .case-stats span,
-        .case-tendem .case-stats span,
-        .case-emergency .case-stats span {
-            background: rgba(255, 255, 255, 0.13);
-            border-color: rgba(255, 255, 255, 0.42);
-        }
-
         .case-source {
-            display: inline-flex;
             width: fit-content;
-            margin-top: 22px;
-            font-size: 12px;
+            margin-top: auto;
+            padding-top: 24px;
+            font-size: 13px;
             font-weight: 700;
-            text-decoration: none;
+            text-underline-offset: 4px;
+            text-decoration-color: transparent;
         }
 
         .case-source:hover,
         .case-source:focus-visible {
-            text-decoration: underline;
-            text-underline-offset: 4px;
+            text-decoration-color: currentColor;
         }
 
-        .cases-note {
-            margin: 18px 0 0;
-            color: var(--faint);
-            font-family: var(--mono);
-            font-size: 9px;
+        .case-impact {
+            color: var(--white);
+            background:
+                radial-gradient(circle at 78% 40%, rgba(140, 231, 202, 0.16), transparent 32%),
+                var(--ink);
+            grid-column: 1 / -1;
+        }
+
+        .case-impact .case-meta {
+            margin-bottom: 8px;
+        }
+
+        .impact-layout {
+            display: grid;
+            align-items: center;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        .case-impact h3 {
+            font-size: clamp(2rem, 5.2vw, 4.25rem);
+            letter-spacing: -0.065em;
+            line-height: 1;
+        }
+
+        .case-impact h3 span {
+            display: block;
+            color: var(--mint);
+        }
+
+        .case-impact p {
+            max-width: 55ch;
+            color: #d6d8db;
+            font-size: 16px;
+        }
+
+        .impact-art {
+            width: 100%;
+            color: var(--mint);
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr 1.1fr;
+            gap: 32px;
+            margin: 24px 0 0;
+            padding: 24px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            list-style: none;
+        }
+
+        .impact-metrics li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            line-height: 1.4;
+            text-wrap: balance;
+        }
+
+        .impact-metrics strong {
+            color: var(--mint);
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            font-weight: 600;
+            letter-spacing: -0.06em;
+            line-height: 1;
+        }
+
+        .case-client-list {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+            padding: 24px 36px;
+            background: var(--white);
+            grid-column: 1 / -1;
+        }
+
+        .case-client-list span {
+            color: var(--muted);
+        }
+
+        .case-client-list strong {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            letter-spacing: -0.035em;
         }
 
         .presence {
@@ -1615,13 +1564,26 @@
                 grid-column: span 1;
             }
 
-            .case-tendem {
+            .case-impact {
                 grid-column: 1 / -1;
             }
 
-            .tendem-layout {
-                grid-template-columns: 1fr;
-                gap: 34px;
+            .case-impact .case-meta {
+                margin-bottom: 24px;
+            }
+
+            .impact-metrics li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .case-client-list {
+                padding: 20px 24px;
+            }
+
+            .case-client-list span {
+                width: 100%;
             }
 
             .module-grid {
@@ -1758,18 +1720,57 @@
                 grid-template-columns: 1fr;
             }
 
-            .case-card {
-                min-height: 340px;
-                padding: 27px 24px;
-                grid-column: 1;
+            .cases {
+                padding-top: 48px;
             }
 
-            .case-tendem {
-                min-height: 0;
+            .cases .section-heading {
+                gap: 14px;
+                margin-bottom: 26px;
+            }
+
+            .case-card {
+                padding: 24px 20px;
             }
 
             .case-meta {
-                margin-bottom: 52px;
+                margin-bottom: 22px;
+            }
+
+            .impact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .case-impact h3 {
+                font-size: clamp(1.75rem, 9vw, 3.5rem);
+            }
+
+            .case-impact p {
+                font-size: 15px;
+            }
+
+            .impact-art {
+                display: none;
+            }
+
+            .impact-metrics {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .impact-metrics li {
+                align-items: center;
+                flex-direction: row;
+                gap: 14px;
+            }
+
+            .impact-metrics strong {
+                min-width: 60px;
+            }
+
+            .case-client-list {
+                justify-content: flex-start;
+                padding: 20px;
             }
 
             .presence-grid {
@@ -1967,97 +1968,108 @@
             </article>
         </section>
 
-        <section class="cases" id="cases">
+        <section class="cases" id="cases" aria-labelledby="cases-title">
             <div class="section-heading reveal">
-                <span class="section-index">00 / Selected projects</span>
-                <div>
-                    <h2>Selected projects and outcomes.</h2>
-                    <p>Delivery examples spanning enterprise AI, evaluation, data operations, machine learning and product ownership.</p>
-                </div>
+                <span class="section-index">00 / Case studies</span>
+                <h2 id="cases-title">Selected projects.</h2>
             </div>
 
-            <div class="cases-grid reveal">
-                <article class="case-card case-tendem">
-                    <div class="case-meta"><span>Product ownership · Tendem AI</span><span>Live product</span></div>
-                    <div class="tendem-layout">
-                        <div class="tendem-copy">
-                            <h3>Human-in-the-loop operations for production AI.</h3>
-                            <p>Designed the Human-in-the-Loop (HITL) operating layer for Tendem: expert routing, quality controls, delivery metrics and feedback loops. I own the product direction and technical architecture connecting expert operations with the core system.</p>
-                            <div class="case-stats" aria-label="Tendem ownership scope"><span>Product owner</span><span>HITL architecture</span><span>Production</span></div>
-                            <a class="case-source" href="https://tendem.ai/" target="_blank" rel="noopener noreferrer">Visit Tendem ↗</a>
+            <div class="cases-grid">
+                <article class="case-card case-impact">
+                    <div class="case-meta"><span>Toloka · Enterprise AI</span><span>2024 — present</span></div>
+                    <div class="impact-layout">
+                        <div>
+                            <h3><span>7-figure revenue</span> across AI projects.</h3>
+                            <p>I helped deliver enterprise AI projects at Toloka, leading technical discovery with clients and turning their requirements into benchmarks. I built pipelines that let teams repeat evaluations and audit model responses.</p>
                         </div>
-                        <ul class="tendem-scope" aria-label="Tendem AI ownership areas">
-                            <li><span>01</span><strong>Workflow design</strong><small>Turning expert work into repeatable product operations.</small></li>
-                            <li><span>02</span><strong>Quality system</strong><small>Defining review, escalation and performance controls.</small></li>
-                            <li><span>03</span><strong>Product feedback</strong><small>Connecting operational signals to roadmap decisions.</small></li>
-                        </ul>
+                        <svg class="impact-art" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+                            <defs>
+                                <path id="layer" d="M195 28Q200 25 205 28L334 92Q344 97 334 102L205 166Q200 169 195 166L66 102Q56 97 66 92Z"/>
+                                <linearGradient id="surface" x2="1" y2="1">
+                                    <stop stop-color="#dbfff2"/><stop offset="1" stop-color="#5cd5b2"/>
+                                </linearGradient>
+                            </defs>
+                            <g stroke="currentColor" stroke-dasharray="3 5" opacity=".45">
+                                <path d="M10 3L390 191M390 3L10 191M10 108L390 296M390 108L10 296M61 64V230M339 64V230M200 4V286"/>
+                            </g>
+                            <g stroke="currentColor" fill="#17362f">
+                                <use href="#layer" y="108" opacity=".32"/>
+                                <use href="#layer" y="90" opacity=".44"/>
+                                <use href="#layer" y="72" opacity=".56"/>
+                                <use href="#layer" y="54" opacity=".68"/>
+                                <use href="#layer" y="36" opacity=".8"/>
+                                <use href="#layer" y="18"/>
+                            </g>
+                            <use href="#layer" fill="url(#surface)" stroke="#defff6"/>
+                            <path stroke="#163d35" opacity=".35" d="M95 80L235 150M130 62L270 132M165 45L305 115M305 80L165 150M270 62L130 132M235 45L95 115"/>
+                            <path fill="#153e35" d="M165 97L200 79.5L235 97L200 114.5Z"/>
+                            <path fill="white" d="M200 79.5L235 62L270 79.5L235 97Z"/>
+                        </svg>
                     </div>
+                    <ul class="impact-metrics" aria-label="R&amp;D and team leadership at Toloka">
+                        <li><strong>7×</strong> Return on investment for R&amp;D projects I supported</li>
+                        <li><strong>30+</strong> Contributors I led on a single project</li>
+                        <li><strong>170</strong> Software engineering experts I coordinated on that project</li>
+                    </ul>
                 </article>
 
-                <article class="case-card case-toloka">
-                    <div class="case-meta"><span>Solutions engineering · Toloka</span><span>2024 — present</span></div>
-                    <h3>Enterprise AI consulting across top-tier teams.</h3>
-                    <p>Led technical discovery and solution design across dozens of engagements, partnering with client engineering, product and operations teams. Scope includes proof-of-concepts, evaluation strategies, production architectures and scaled rollout.</p>
-                    <div class="case-client-list" aria-label="Selected client teams and additional enterprise work">
-                        <span>Amazon</span><span>Anthropic</span>
-                        <span>JetBrains</span><span>Microsoft</span>
-                        <span>Shopify</span><span class="case-client-more">+ more frontier AI &amp; global technology teams</span>
-                    </div>
-                </article>
+                <div class="case-client-list">
+                    <span>Teams I’ve worked with</span>
+                    <strong>Amazon</strong><strong>Anthropic</strong><strong>JetBrains</strong><strong>Microsoft</strong><strong>Shopify</strong>
+                </div>
 
                 <article class="case-card case-shopify">
-                    <div class="case-meta"><span>Commerce AI · Shopify</span><span>Public case</span></div>
-                    <h3>22K+ product collections. Days to deliver at ≥95% accuracy.</h3>
-                    <p>Shopify needed high-quality labeled data despite noisy, user-generated inputs. I coordinated a 10-person cross-functional team of engineers and managers to map 22K+ product collections to a 10K+ taxonomy using retrieval-augmented generation (RAG), structural tree search and targeted human review.</p>
-                    <div class="case-stats" aria-label="Shopify case scale and leadership"><span>22K+ product collections</span><span>10K+ categories</span><span>10-person team</span><span>Days-long deadline</span></div>
-                    <a class="case-source" href="https://toloka.ai/blog/building-shopify-s-product-catalogue-at-ai-speed/" target="_blank" rel="noopener noreferrer">Read public case ↗</a>
+                    <div class="case-meta"><span>Shopify</span><span>Commerce AI</span></div>
+                    <h3>22K+ collections mapped in days.</h3>
+                    <p>I coordinated a team of 10 to map merchant collections to 10K+ categories with a target of at least 95% accuracy. I designed a pipeline that compared vector search results with matches from the category tree. Experts reviewed disagreements.</p>
+                    <a class="case-source" href="https://toloka.ai/blog/building-shopify-s-product-catalogue-at-ai-speed/" target="_blank" rel="noopener noreferrer">Read the Shopify case ↗</a>
                 </article>
 
-                <article class="case-card case-third case-servicenow">
-                    <div class="case-meta"><span>AI evaluation · ServiceNow</span><span>Public case</span></div>
-                    <h3>From 400 evaluations a week to 3,000 a day.</h3>
-                    <p>Customized human-evaluation pipelines scaled multi-turn agent research while tracking responsiveness, transparency, accuracy, groundedness and helpfulness.</p>
-                    <div class="case-stats" aria-label="ServiceNow case results"><span>400 / week</span><span>3K / day</span><span>5 criteria</span></div>
-                    <a class="case-source" href="https://toloka.ai/blog/toloka-helps-servicenow-increase-evaluation-throughput-multiple-times/" target="_blank" rel="noopener noreferrer">Read public case ↗</a>
+                <article class="case-card case-servicenow">
+                    <div class="case-meta"><span>ServiceNow</span><span>LLM evaluation</span></div>
+                    <h3>Up to 3,000 evaluations a day.</h3>
+                    <p>ServiceNow Research started at 400 evaluations a week. Toloka’s reviewers scored chatbot replies against five criteria, including accuracy and helpfulness. Regular audits let the team track quality as volume grew.</p>
+                    <a class="case-source" href="https://toloka.ai/blog/toloka-helps-servicenow-increase-evaluation-throughput-multiple-times/" target="_blank" rel="noopener noreferrer">Read the ServiceNow case ↗</a>
+                </article>
+
+                <article class="case-card case-third case-tendem">
+                    <div class="case-meta"><span>Tendem AI</span><span>Product ownership</span></div>
+                    <h3>Matching AI tasks to human experts.</h3>
+                    <p>I own the product and technical design of Tendem’s human review system. I defined how it routes tasks to experts, when reviews need escalation and how feedback shapes the roadmap.</p>
+                    <a class="case-source" href="https://tendem.ai/" target="_blank" rel="noopener noreferrer">Visit Tendem ↗</a>
                 </article>
 
                 <article class="case-card case-third case-agent-eval">
-                    <div class="case-meta"><span>Enterprise agents · Toloka</span><span>Public method</span></div>
-                    <h3>Stress-testing AI agents in virtual companies.</h3>
-                    <p>High-fidelity business environments combine domain experts, solution engineering, mocked tools and deterministic evaluation to expose weaknesses before enterprise rollout.</p>
-                    <div class="case-stats" aria-label="Enterprise agent evaluation scope"><span>50+ tools</span><span>40+ languages</span><span>≥50% fail target</span></div>
-                    <a class="case-source" href="https://toloka.ai/blog/virtual-companies-to-forge-enterprise-ready-ai/" target="_blank" rel="noopener noreferrer">Read public method ↗</a>
+                    <div class="case-meta"><span>Toloka</span><span>Agent evaluation</span></div>
+                    <h3>Testing agents in virtual companies.</h3>
+                    <p>Toloka simulates business workflows with 50+ tools and support for 40+ languages. Experts define how to complete each task, then automated checks flag where agents go wrong.</p>
+                    <a class="case-source" href="https://toloka.ai/blog/virtual-companies-to-forge-enterprise-ready-ai/" target="_blank" rel="noopener noreferrer">Explore the method ↗</a>
                 </article>
 
                 <article class="case-card case-third case-kidskey">
-                    <div class="case-meta"><span>ML product · Kidskey</span><span>2023 — 2024</span></div>
-                    <h3>Multimodal learning for a global education platform.</h3>
-                    <p>Built internal data products, retrieval-augmented support and recommendation work across video, audio and text for an international education platform.</p>
-                    <div class="case-stats" aria-label="Kidskey public platform scale"><span>12K children*</span><span>70 countries*</span><span>210K lessons*</span></div>
+                    <div class="case-meta"><span>Kidskey</span><span>ML engineering</span></div>
+                    <h3>Keeping support answers current.</h3>
+                    <p>I built a RAG assistant for an online school serving 12K students in 70 countries. I automated knowledge base updates on Google Cloud and set up checks to monitor answer quality.</p>
                 </article>
 
                 <article class="case-card case-third case-emergency">
-                    <div class="case-meta"><span>Public safety · Emergency DataHack</span><span>2021</span></div>
-                    <h3>Seven-day flood forecasting for the Lena River.</h3>
-                    <p>Built a predictive ML solution with team Geoverflow for a real emergency-response task and received a special prize.</p>
-                    <div class="case-stats" aria-label="Emergency DataHack results"><span>7-day horizon</span><span>45 teams</span><span>Special prize</span></div>
+                    <div class="case-meta"><span>Emergency DataHack</span><span>2021</span></div>
+                    <h3>Seven-day flood forecasts.</h3>
+                    <p>I built a flood forecasting model for the Lena River with Geoverflow. We won a special prize in a field of 45 teams.</p>
                 </article>
 
                 <article class="case-card case-third case-raifhack">
-                    <div class="case-meta"><span>Fintech · Raifhack</span><span>2021</span></div>
-                    <h3>A top-15% commercial property valuation model.</h3>
-                    <p>Created a team ML pipeline for commercial property appraisal under hackathon constraints.</p>
-                    <div class="case-stats" aria-label="Raifhack results"><span>Top 15%</span><span>5-person team</span><span>Valuation ML</span></div>
+                    <div class="case-meta"><span>Raifhack</span><span>2021</span></div>
+                    <h3>Top 15% in property valuation.</h3>
+                    <p>Our five-person team built a machine learning pipeline to estimate the value of commercial real estate.</p>
                 </article>
 
                 <article class="case-card case-third case-elbrus">
-                    <div class="case-meta"><span>Mentoring · Elbrus</span><span>2021 — 2023</span></div>
-                    <h3>27 capstone products across 15 cohorts.</h3>
-                    <p>Mentored teams across computer vision, NLP, recommender systems and production ML.</p>
-                    <div class="case-stats" aria-label="Elbrus mentoring scope"><span>15 cohorts</span><span>27 projects</span><span>Applied AI</span></div>
+                    <div class="case-meta"><span>Elbrus</span><span>2021 — 2023</span></div>
+                    <h3>27 projects across 15 cohorts.</h3>
+                    <p>I mentored teams building capstone projects in computer vision, language processing and recommendation systems.</p>
                 </article>
             </div>
-            <p class="cases-note">* Kidskey figures describe platform scale, not attributed project uplift.</p>
         </section>
 
         <section class="presence" id="presence" aria-labelledby="presence-title">
